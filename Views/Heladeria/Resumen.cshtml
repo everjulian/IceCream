@@ -1,0 +1,63 @@
+@model List<Heladeria.Controllers.ItemCarrito>
+
+@{
+    ViewData["Title"] = "IceCream — Pedido";
+    decimal total = 0;
+}
+
+<div class="resumen-wrap">
+
+  <h1 class="resumen-titulo">Tu pedido</h1>
+  <p class="resumen-sub">Revisa lo que elegiste antes de finalizar</p>
+
+  @if (Model == null || Model.Count == 0)
+  {
+    <div class="empty-state">
+      <span class="empty-icon">🍦</span>
+      <h3 class="empty-title">Aún no hay nada aquí</h3>
+      <p class="empty-text">Agrega algunos helados del menú para comenzar</p>
+      <a asp-action="Index" class="btn-menu">Ver menú</a>
+    </div>
+  }
+  else
+  {
+    <div class="resumen-table-wrap">
+      <table class="resumen-table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cant.</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var item in Model)
+          {
+            total += item.Subtotal;
+            <tr>
+              <td class="td-nombre">@item.Nombre</td>
+              <td class="td-cant">× @item.Cantidad</td>
+              <td>$@item.Precio</td>
+              <td>$@item.Subtotal</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total a pagar</td>
+            <td>$@total</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="resumen-actions">
+      <a asp-action="Index" class="btn-back">← Seguir comprando</a>
+      <form asp-action="Limpiar" method="post">
+        <button type="submit" class="btn-clear">🗑 Nueva compra</button>
+      </form>
+    </div>
+  }
+
+</div>

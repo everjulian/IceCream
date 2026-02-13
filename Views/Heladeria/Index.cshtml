@@ -1,0 +1,68 @@
+@model IEnumerable<Heladeria.Interfaces.IProducto>
+@using Heladeria.Models
+
+@{
+    ViewData["Title"] = "IceCream — Menú";
+}
+
+<section class="hero">
+  <div class="hero-eyebrow">✦ Artisan Ice Cream ✦</div>
+  <h1 class="hero-title">
+    Flavors that<br><em class="accent">melt your mind</em>
+  </h1>
+  <p class="hero-sub">Selecciona tu helado y construye tu pedido perfecto</p>
+</section>
+
+<div class="section-wrap">
+
+  <!-- CHOCOLATES -->
+  <div class="section-header">
+    <span class="section-label">🍫 Indulgent Chocolate Lovers</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-grid mb-5">
+    @foreach (var p in Model.OfType<ProductoChocolate>())
+    {
+      <div class="product-card">
+        <div class="card-emoji">🍫</div>
+        <div class="card-name">@p.Nombre</div>
+        <div class="card-price"><span>$</span>@p.Precio</div>
+        <form asp-action="Agregar" method="post" class="card-form">
+          <input type="hidden" name="numero" value="@p.Numero" />
+          <input type="number" name="cantidad" value="1"
+                 min="1" max="20" class="qty-input" />
+          <button type="submit" class="add-btn">+ Agregar</button>
+        </form>
+      </div>
+    }
+  </div>
+
+  <!-- EXÓTICOS -->
+  <div class="section-header">
+    <span class="section-label mint">🥭 Exotic Fusion Creations</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-grid mb-5">
+    @foreach (var p in Model.OfType<ProductoExotico>())
+    {
+      <div class="product-card exotic">
+        <div class="card-emoji">🌿</div>
+        <div class="card-name">@p.Nombre</div>
+        <div class="card-price"><span>$</span>@p.Precio</div>
+        <form asp-action="Agregar" method="post" class="card-form">
+          <input type="hidden" name="numero" value="@p.Numero" />
+          <input type="number" name="cantidad" value="1"
+                 min="1" max="20" class="qty-input" />
+          <button type="submit" class="add-btn exotic-btn">+ Agregar</button>
+        </form>
+      </div>
+    }
+  </div>
+
+  <a href="/Heladeria/Resumen" class="view-order-btn">
+    Ver mi pedido →
+  </a>
+
+</div>
